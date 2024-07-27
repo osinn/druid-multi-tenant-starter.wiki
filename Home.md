@@ -1344,3 +1344,89 @@ FROM role_test rt
 		AND ur.tenant_id = 1540616714700591104
 WHERE rt.tenant_id = 1540616714700591104
 ```
+### 测试用例54
+```
+原SQL   -------------------------------------------------------------------------- 
+UPDATE role m
+		JOIN role1 t ON m.id = t.test_id
+		JOIN role2 t1 ON t1.id = t.test_id
+		JOIN role3 t2 ON t2.id = t.test_id
+		JOIN role4 t3 ON t3.id = t.test_id
+		SET m.numb = m.numb + 1,
+				t.is_del = 0
+WHERE t.is_del = 0 AND t.ddd_id = 111
+预期SQL -------------------------------------------------------------------------- 
+UPDATE role m
+	JOIN role1 t
+	ON m.id = t.test_id
+		AND t.tenant_id = 1540616714700591104
+	JOIN role2 t1
+	ON t1.id = t.test_id
+		AND t1.tenant_id = 1540616714700591104
+	JOIN role3 t2
+	ON t2.id = t.test_id
+		AND t2.tenant_id = 1540616714700591104
+	JOIN role4 t3
+	ON t3.id = t.test_id
+		AND t3.tenant_id = 1540616714700591104
+SET m.numb = m.numb + 1, t.is_del = 0
+WHERE t.is_del = 0
+	AND t.ddd_id = 111
+	AND m.tenant_id = 1540616714700591104
+结果SQL -------------------------------------------------------------------------- 
+UPDATE role m
+	JOIN role1 t
+	ON m.id = t.test_id
+		AND t.tenant_id = 1540616714700591104
+	JOIN role2 t1
+	ON t1.id = t.test_id
+		AND t1.tenant_id = 1540616714700591104
+	JOIN role3 t2
+	ON t2.id = t.test_id
+		AND t2.tenant_id = 1540616714700591104
+	JOIN role4 t3
+	ON t3.id = t.test_id
+		AND t3.tenant_id = 1540616714700591104
+SET m.numb = m.numb + 1, t.is_del = 0
+WHERE t.is_del = 0
+	AND t.ddd_id = 111
+	AND m.tenant_id = 1540616714700591104
+```
+### 测试用例55
+```
+原SQL   -------------------------------------------------------------------------- 
+DELETE FROM  test_table sp  LEFT JOIN test_table1 re ON sp.id = re.data_id  LEFT JOIN test_table2 sr ON sr.id = re.role_id  LEFT JOIN test_table3 sr1 ON sr1.id = re.role_id  LEFT JOIN test_table4 sr2 ON sr2.id = re.role_id WHERE
+ sr.id =1
+预期SQL -------------------------------------------------------------------------- 
+DELETE FROM test_table sp
+	LEFT JOIN test_table1 re
+	ON sp.id = re.data_id
+		AND re.tenant_id = 1540616714700591104
+	LEFT JOIN test_table2 sr
+	ON sr.id = re.role_id
+		AND sr.tenant_id = 1540616714700591104
+	LEFT JOIN test_table3 sr1
+	ON sr1.id = re.role_id
+		AND sr1.tenant_id = 1540616714700591104
+	LEFT JOIN test_table4 sr2
+	ON sr2.id = re.role_id
+		AND sr2.tenant_id = 1540616714700591104
+WHERE sr.id = 1
+	AND sp.tenant_id = 1540616714700591104
+结果SQL -------------------------------------------------------------------------- 
+DELETE FROM test_table sp
+	LEFT JOIN test_table1 re
+	ON sp.id = re.data_id
+		AND re.tenant_id = 1540616714700591104
+	LEFT JOIN test_table2 sr
+	ON sr.id = re.role_id
+		AND sr.tenant_id = 1540616714700591104
+	LEFT JOIN test_table3 sr1
+	ON sr1.id = re.role_id
+		AND sr1.tenant_id = 1540616714700591104
+	LEFT JOIN test_table4 sr2
+	ON sr2.id = re.role_id
+		AND sr2.tenant_id = 1540616714700591104
+WHERE sr.id = 1
+	AND sp.tenant_id = 1540616714700591104
+```
